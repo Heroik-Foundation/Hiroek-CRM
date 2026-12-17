@@ -21,7 +21,7 @@ import type { IDashboard } from "../../type/dashboard";
 export default function Home() {
     const analytics = [
         {
-            title: "Total Attendees",
+            title: "Total Ticket Buyers",
             icon: IoIosPeople,
             color: "#37137F",
             item: "totalCustomers",

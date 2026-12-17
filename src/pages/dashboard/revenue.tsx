@@ -46,7 +46,7 @@ export default function Revenue() {
             bg: "linear-gradient(180deg, #45B949 0%, #156518 100%)",
         },
         {
-            title: "Total Attendees",
+            title: "Total Ticket Buyers",
             value: Number(
                 metricsData?.totalCustomers ?? metricsData?.totalTickets ?? 0
             ).toLocaleString(),
@@ -93,9 +93,9 @@ export default function Revenue() {
                 <span className="text-sm text-gray-600">
                     {String(
                         value ??
-                            (item.eventDate
-                                ? new Date(item.eventDate).toLocaleDateString()
-                                : item.createdAt
+                        (item.eventDate
+                            ? new Date(item.eventDate).toLocaleDateString()
+                            : item.createdAt
                                 ? new Date(item.createdAt).toLocaleDateString()
                                 : "-")
                     )}
@@ -104,7 +104,7 @@ export default function Revenue() {
         },
         {
             id: "attendees",
-            name: "Attendees",
+            name: "Ticket Sold",
             render: (value, item) => (
                 <span className="text-sm font-semibold text-gray-800">
                     {Number(
