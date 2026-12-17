@@ -127,7 +127,7 @@ export default function UserRolesCard({
                 /* Creator Badge / Selector (Static / Full Access) */
                 <div className="shrink-0">
                     <div className="border border-gray-200 rounded-xl px-3.5 py-1.5 sm:px-4 sm:py-2 flex items-center gap-2 font-bold text-xs sm:text-sm text-[#37137F] bg-white shadow-2xs">
-                        <span>Creator</span>
+                        <span>Owner</span>
                         <BiSolidChevronDownCircle size={17} className="text-[#37137F] shrink-0" />
                     </div>
                 </div>

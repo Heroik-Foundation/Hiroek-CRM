@@ -236,7 +236,7 @@ export default function SmsEmailCredits() {
         });
     }, [bundlesApiData]);
 
-    // Selections (strictly initialized from endpoint)
+    // Selections (strictly initialised from endpoint)
     const [selectedEmail, setSelectedEmail] = useState<ProcessedEmailBundle | null>(null);
     const addSmsCredit = false // SMS hidden for now
     const [selectedCountry, setSelectedCountry] = useState<Country>(COUNTRIES[1]); // Default UK
@@ -327,11 +327,11 @@ export default function SmsEmailCredits() {
                 setAutoPaySetupSecret(secret);
             }
         } catch (err) {
-            console.error("Failed to initialize setup intent", err);
+            console.error("Failed to initialise setup intent", err);
         }
     };
 
-    // When adding a new card is selected and we don't have a secret yet, initialize it
+    // When adding a new card is selected and we don't have a secret yet, initialise it
     useEffect(() => {
         if (showAutoRecharge && autoRechargeEnabled && isAddingNewCard && !autoPaySetupSecret) {
             handleInitSetupIntent();
@@ -480,7 +480,7 @@ export default function SmsEmailCredits() {
                     bundleName: selectedEmail.label,
                 });
             } else {
-                toast.success("Bundle purchase initialized successfully");
+                toast.success("Bundle purchase initialised successfully");
             }
         } catch (err: any) {
             console.error("Purchase error:", err);
@@ -492,7 +492,7 @@ export default function SmsEmailCredits() {
 
     /** 📊 Cost Breakdown Render Helper */
     const renderCostBreakdown = (isMobileInsideCard = false) => (
-        <div className={`flex flex-col justify-between ${isMobileInsideCard ? "gap-6" : "min-h-[460px]"}`}>
+        <div className={`flex flex-col justify-between ${isMobileInsideCard ? "gap-6" : "min-h-115"}`}>
             <div>
                 <h2 className="text-xl font-bold text-[#37137F] mb-6">
                     Cost breakdown
@@ -577,7 +577,7 @@ export default function SmsEmailCredits() {
                     {purchaseBundleMutation.isPending ? (
                         <>
                             <Spinner size="sm" color="current" />
-                            <span>Initializing Purchase...</span>
+                            <span>Initialising Purchase...</span>
                         </>
                     ) : (
                         "Buy now"
@@ -912,7 +912,7 @@ export default function SmsEmailCredits() {
                 </div>
 
                 {/* 👉 RIGHT COLUMN on Desktop: Cost Breakdown Card (Matching Image 1) */}
-                <div className="hidden lg:flex lg:col-span-5 bg-white rounded-3xl p-7 shadow-xs border border-gray-100 flex-col justify-between min-h-[460px]">
+                <div className="hidden lg:flex lg:col-span-5 bg-white rounded-3xl p-7 shadow-xs border border-gray-100 flex-col justify-between min-h-115">
                     {renderCostBreakdown(false)}
                 </div>
             </div>
@@ -1024,7 +1024,7 @@ export default function SmsEmailCredits() {
 
                         <div className="flex flex-col gap-4">
                             {/* Enable/Disable Toggle */}
-                            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-2xl border border-gray-200">
+                            <div className="flex items-center justify-between gap-3 p-4 bg-gray-50 rounded-2xl border border-gray-200">
                                 <div>
                                     <p className="text-sm font-bold text-gray-900">
                                         Enable Auto Recharge
@@ -1035,13 +1035,18 @@ export default function SmsEmailCredits() {
                                 </div>
                                 <button
                                     type="button"
+                                    role="switch"
+                                    aria-checked={autoRechargeEnabled}
+                                    aria-label="Enable Auto Recharge"
                                     onClick={() => setAutoRechargeEnabled(!autoRechargeEnabled)}
-                                    className={`w-12 h-6 rounded-full transition-colors relative flex items-center p-0.5 cursor-pointer ${autoRechargeEnabled ? "bg-[#37137F]" : "bg-gray-300"
-                                        }`}
+                                    className={`w-11 h-6 shrink-0 rounded-full transition-colors relative inline-flex items-center p-0.5 cursor-pointer ${
+                                        autoRechargeEnabled ? "bg-[#37137F]" : "bg-gray-300"
+                                    }`}
                                 >
                                     <span
-                                        className={`w-5 h-5 rounded-full bg-white shadow-md transition-transform duration-200 ${autoRechargeEnabled ? "translate-x-6" : "translate-x-0"
-                                            }`}
+                                        className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                                            autoRechargeEnabled ? "translate-x-5" : "translate-x-0"
+                                        }`}
                                     />
                                 </button>
                             </div>

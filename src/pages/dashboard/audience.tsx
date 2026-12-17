@@ -39,7 +39,7 @@ export default function Audience() {
     const segments = [
         {
             key: "all",
-            title: "All Ticket sold",
+            title: "Total Ticket Buyers",
             value: metricsData?.all ?? 0,
             subtitle: "",
             iconColor: "#37137F",

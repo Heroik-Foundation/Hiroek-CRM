@@ -244,7 +244,7 @@ function PaymentForm({
                             Credit or Debit Card
                         </span>
                     </label>
-                    <div className="relative min-h-[46px] w-full px-3.5 py-3 bg-white border border-gray-200 rounded-xl focus-within:border-[#37137F] focus-within:ring-1 focus-within:ring-[#37137F] transition-all">
+                    <div className="relative min-h-11.5 w-full px-3.5 py-3 bg-white border border-gray-200 rounded-xl focus-within:border-[#37137F] focus-within:ring-1 focus-within:ring-[#37137F] transition-all">
                         {!isNumberReady && (
                             <div className="absolute inset-0 flex items-center justify-center gap-2 bg-gray-50/75 rounded-xl z-10">
                                 <Spinner size="sm" />
@@ -265,13 +265,13 @@ function PaymentForm({
                 </div>
 
                 {/* 3. Expiry Date & CVC */}
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {/* Expiration Date */}
                     <div className="flex flex-col gap-1.5">
                         <label className="text-xs font-bold text-gray-700">
                             Expiration Date
                         </label>
-                        <div className="relative min-h-[46px] w-full px-3.5 py-3 bg-white border border-gray-200 rounded-xl focus-within:border-[#37137F] focus-within:ring-1 focus-within:ring-[#37137F] transition-all">
+                        <div className="relative min-h-11.5 w-full px-3.5 py-3 bg-white border border-gray-200 rounded-xl focus-within:border-[#37137F] focus-within:ring-1 focus-within:ring-[#37137F] transition-all">
                             {!isExpiryReady && (
                                 <div className="absolute inset-0 flex items-center justify-center bg-gray-50/75 rounded-xl z-10">
                                     <Spinner size="sm" />
@@ -290,7 +290,7 @@ function PaymentForm({
                         <label className="text-xs font-bold text-gray-700">
                             Security Code (CVC)
                         </label>
-                        <div className="relative min-h-[46px] w-full px-3.5 py-3 bg-white border border-gray-200 rounded-xl focus-within:border-[#37137F] focus-within:ring-1 focus-within:ring-[#37137F] transition-all">
+                        <div className="relative min-h-11.5 w-full px-3.5 py-3 bg-white border border-gray-200 rounded-xl focus-within:border-[#37137F] focus-within:ring-1 focus-within:ring-[#37137F] transition-all">
                             {!isCvcReady && (
                                 <div className="absolute inset-0 flex items-center justify-center bg-gray-50/75 rounded-xl z-10">
                                     <Spinner size="sm" />
@@ -330,13 +330,13 @@ function PaymentForm({
                 )}
             </div>
 
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex flex-col-reverse items-center gap-3 pt-2">
                 {onCancel && (
                     <button
                         type="button"
                         onClick={onCancel}
                         disabled={isLoading}
-                        className="px-4 py-3 rounded-xl border border-gray-200 text-gray-600 font-semibold text-xs hover:bg-gray-50 transition active:scale-95 disabled:opacity-50 cursor-pointer"
+                        className="px-4 py-3 w-full rounded-xl border border-gray-200 text-gray-600 font-semibold text-xs hover:bg-gray-50 transition active:scale-95 disabled:opacity-50 cursor-pointer"
                     >
                         Cancel
                     </button>
