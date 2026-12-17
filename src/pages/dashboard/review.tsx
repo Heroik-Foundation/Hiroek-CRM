@@ -253,7 +253,7 @@ export default function Review() {
                 </div>
 
                 {/* Right: Satisfaction Index Card */}
-                <div className="w-full md:w-72 bg-gradient-to-br from-[#37137F] to-[#200B4D] rounded-2xl p-5 text-white flex flex-col justify-between shadow-md relative overflow-hidden min-h-28">
+                <div className="w-full md:w-72 bg-linear-to-br from-[#37137F] to-[#200B4D] rounded-2xl p-5 text-white flex flex-col justify-between shadow-md relative overflow-hidden min-h-28">
                     {isStatsLoading ? (
                         <div className="animate-pulse flex flex-col justify-between h-full gap-4">
                             <div className="h-3 w-36 bg-white/20 rounded"></div>
