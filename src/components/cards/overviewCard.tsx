@@ -33,8 +33,8 @@ export default function OverviewCard(
                     )}
                     <p className=" text-sm sm:text-base font-bold text-gray-900 mt-1 " >
                         {props.unit === "%"
-                            ? `${props.data?.[props.itemKey] ?? 0}${props.unit}`
-                            : `${props.unit}${props.data?.[props.itemKey] ?? 0}`}
+                            ? `${props.data?.[props.itemKey]?.toFixed(2) ?? 0}${props.unit}`
+                            : `${props.unit}${props.unit ? (Number(props.data?.[props.itemKey]) / 1000).toFixed(2) : Number(props.data?.[props.itemKey])}`}
                     </p>
                 </div>
             </div>
