@@ -11,6 +11,7 @@ import { FaPoundSign } from "react-icons/fa";
 import { IoIosPeople } from "react-icons/io";
 import { RiTicket2Fill } from "react-icons/ri";
 import useRevenue from "../../hooks/useRevenue";
+import { dateTimeFormat } from "@/config/dateFormat";
 
 export default function Revenue() {
     const [page, setPage] = useState(1);
@@ -89,18 +90,14 @@ export default function Revenue() {
         {
             id: "date",
             name: "Date",
-            render: (value, item) => (
-                <span className="text-sm text-gray-600">
-                    {String(
-                        value ??
-                        (item.eventDate
-                            ? new Date(item.eventDate).toLocaleDateString()
-                            : item.createdAt
-                                ? new Date(item.createdAt).toLocaleDateString()
-                                : "-")
-                    )}
-                </span>
-            ),
+            render: (value, item) => {
+                const rawDate = value ?? item.eventDate ?? item.createdAt;
+                return (
+                    <span className="text-sm text-gray-600">
+                        {rawDate ? dateTimeFormat(String(rawDate)) : "-"}
+                    </span>
+                );
+            },
         },
         {
             id: "attendees",
