@@ -41,7 +41,7 @@ export default function Revenue() {
             title: "Total Revenue",
             value:
                 metricsData?.totalRevenue !== undefined
-                    ? `£${Number(metricsData.totalRevenue).toLocaleString()}`
+                    ? `£${Number(metricsData.totalRevenue / 100).toLocaleString()}`
                     : "£0",
             icon: FaPoundSign,
             bg: "linear-gradient(180deg, #45B949 0%, #156518 100%)",
@@ -58,7 +58,7 @@ export default function Revenue() {
             title: "Average Ticket Price",
             value:
                 metricsData?.averageTicketPrice !== undefined
-                    ? `£${Number(metricsData.averageTicketPrice).toFixed(2)}`
+                    ? `£${Number(metricsData.averageTicketPrice / 100).toFixed(2)}`
                     : "£0.00",
             icon: RiTicket2Fill,
             bg: "linear-gradient(180deg, #F0276C 0%, #3D2188 100%)",
@@ -118,7 +118,7 @@ export default function Revenue() {
                 return (
                     <span className="text-sm font-semibold text-gray-800">
                         {typeof price === "number"
-                            ? `£${price.toLocaleString()}`
+                            ? `£${(price / 100).toLocaleString()}`
                             : String(price)}
                     </span>
                 );
@@ -132,7 +132,7 @@ export default function Revenue() {
                 return (
                     <span className="text-sm font-semibold text-gray-800">
                         {typeof rev === "number"
-                            ? `£${rev.toLocaleString()}`
+                            ? `£${(rev / 100).toLocaleString()}`
                             : String(rev)}
                     </span>
                 );
